@@ -1,17 +1,303 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-<title>Home</title>
-<link rel="stylesheet" href="stylenew.css" media="screen">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Arun U S — Software Engineer</title>
+<meta name="description" content="Arun U S — Software Engineer at Fidelity Investments. Backend, AI/RAG systems, and privacy-preserving ML research.">
+<meta property="og:title" content="Arun U S — Software Engineer">
+<meta property="og:description" content="Backend, AI/RAG systems, and privacy-preserving ML research.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0d1117;
+    --surface: #161b22;
+    --border: #262c36;
+    --text: #e6edf3;
+    --muted: #8b949e;
+    --accent: #5eead4;
+    --accent-dim: rgba(94, 234, 212, 0.12);
+    --mono: "JetBrains Mono", ui-monospace, monospace;
+    --sans: "Inter", system-ui, -apple-system, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    line-height: 1.65;
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  nav {
+    position: sticky; top: 0; z-index: 10;
+    background: rgba(13, 17, 23, 0.85);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-inner {
+    max-width: 880px; margin: 0 auto; padding: 14px 24px;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .logo { font-family: var(--mono); font-weight: 500; color: var(--text); }
+  .logo span { color: var(--accent); }
+  .nav-links { display: flex; gap: 22px; }
+  .nav-links a { color: var(--muted); font-size: 14px; }
+  .nav-links a:hover { color: var(--text); text-decoration: none; }
+
+  main { max-width: 880px; margin: 0 auto; padding: 0 24px; }
+  section { padding: 64px 0; border-bottom: 1px solid var(--border); }
+  section:last-of-type { border-bottom: none; }
+
+  .hero { padding: 96px 0 72px; }
+  .hero .kicker { font-family: var(--mono); color: var(--accent); font-size: 14px; margin-bottom: 16px; }
+  .hero h1 { font-size: clamp(2.2rem, 6vw, 3.4rem); line-height: 1.1; font-weight: 700; letter-spacing: -0.02em; }
+  .hero h2 { font-size: clamp(1.2rem, 3vw, 1.6rem); color: var(--muted); font-weight: 500; margin-top: 10px; }
+  .hero p { max-width: 620px; margin-top: 24px; color: var(--muted); }
+  .hero p strong { color: var(--text); font-weight: 500; }
+  .cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+  .btn {
+    display: inline-block; padding: 10px 18px; border-radius: 8px;
+    font-size: 14px; font-weight: 500; border: 1px solid var(--border);
+    color: var(--text); background: var(--surface);
+  }
+  .btn:hover { border-color: var(--accent); text-decoration: none; }
+  .btn.primary { background: var(--accent); color: #0d1117; border-color: var(--accent); }
+  .btn.primary:hover { opacity: 0.9; }
+
+  .section-title {
+    font-family: var(--mono); font-size: 14px; color: var(--accent);
+    text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 28px;
+  }
+
+  .job { margin-bottom: 36px; }
+  .job:last-child { margin-bottom: 0; }
+  .job-head { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 4px 16px; }
+  .job-head h3 { font-size: 1.1rem; font-weight: 600; }
+  .job-head .date { font-family: var(--mono); font-size: 13px; color: var(--muted); }
+  .job .role { color: var(--muted); font-size: 15px; margin-top: 2px; }
+  .job ul { margin-top: 12px; padding-left: 18px; }
+  .job li { margin-bottom: 6px; color: #c9d1d9; }
+  .job li::marker { color: var(--accent); }
+
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+  .tag {
+    font-family: var(--mono); font-size: 12px; padding: 3px 9px;
+    border-radius: 999px; background: var(--accent-dim); color: var(--accent);
+  }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+  .card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 12px; padding: 22px; display: flex; flex-direction: column;
+    transition: border-color 0.15s, transform 0.15s;
+  }
+  .card:hover { border-color: var(--accent); transform: translateY(-2px); }
+  .card h3 { font-size: 1.05rem; font-weight: 600; }
+  .card .badge { font-family: var(--mono); font-size: 12px; color: var(--accent); margin-bottom: 6px; }
+  .card p { color: var(--muted); font-size: 14.5px; margin-top: 8px; flex-grow: 1; }
+  .card .links { margin-top: 14px; font-size: 14px; display: flex; gap: 14px; }
+
+  .pub { margin-bottom: 22px; }
+  .pub h3 { font-size: 1rem; font-weight: 600; }
+  .pub .venue { font-family: var(--mono); font-size: 13px; color: var(--muted); margin-top: 2px; }
+
+  .skills { display: grid; grid-template-columns: 140px 1fr; gap: 12px 20px; }
+  .skills dt { font-family: var(--mono); font-size: 13px; color: var(--muted); padding-top: 3px; }
+  .skills dd .tags { margin-top: 0; }
+
+  .contact p { color: var(--muted); max-width: 520px; }
+
+  footer {
+    text-align: center; padding: 32px 24px; color: var(--muted);
+    font-size: 13px; font-family: var(--mono); border-top: 1px solid var(--border);
+  }
+
+  @media (max-width: 600px) {
+    .nav-links { gap: 14px; }
+    .nav-links a:nth-child(n+4) { display: none; }
+    .skills { grid-template-columns: 1fr; gap: 4px; }
+    .skills dd { margin-bottom: 12px; }
+    .hero { padding: 64px 0 48px; }
+  }
+</style>
 </head>
-<body> 
-  <div id="tt" class="boxed" onclick="Testf()"> <p class="Hydrid">Hydrid</p> <!-- <p class="Sentence">there's definitely nothing illegal on here </p> --> <ul>
-  <li><a class="Spotify" target="_blank" rel="noopener noreferrer" href="https://open.spotify.com/user/2u8ubyouqmysk48f894d0tfc9?si=01d2cd7288c3475c"><img id="img1" src="Website/spotify.png" height="45" width="45"></a></li>
-  <li><a class="Twitter" target="_blank" rel="noopener noreferrer" href="https://twitter.com/Hydrxdd"><img id="img1" src="Website/twitter.png" height="40" width="40"></a></li>
-  <li><a class="Twitch" target="_blank" rel="noopener noreferrer" href="https://www.twitch.tv/hydridgg"><img id="img1" src="Website/twitch.png" height="40" width="40"></a></li>
-  <li><a class="MAL" target="_blank" rel="noopener noreferrer" href="https://anilist.co/user/Hydrid/"><img id="img1" src="Website/AL.webp" height="40" width="40"></a></li>
-  <li><a class="Github" target="_blank" rel="noopener noreferrer" href="https://github.com/hydrxd"><img id="img1" src="Website/git.webp" height="40" width="40"></a></li>
-  </ul> </div>
-     
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a href="#" class="logo">arun<span>.</span>us</a>
+    <div class="nav-links">
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#research">Research</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<main>
+
+  <section class="hero">
+    <div class="kicker">$ whoami</div>
+    <h1>Arun U S</h1>
+    <h2>Software Engineer · Backend &amp; AI Systems</h2>
+    <p>
+      I'm an <strong>Associate Software Engineer at Fidelity Investments</strong>, building integrations,
+      developer tooling and AI agents. I like backend systems, retrieval-augmented AI, and
+      privacy-preserving ML. I've published two IEEE papers and won a few hackathons and CTFs along the way.
+    </p>
+    <div class="cta">
+      <a class="btn primary" href="https://drive.google.com/file/d/1GlYIek7efaGTE3cgIdvGeQhGn_6gPdvO/view?usp=sharing" target="_blank" rel="noopener">Resume</a>
+      <a class="btn" href="https://github.com/hydrxd" target="_blank" rel="noopener">GitHub</a>
+      <a class="btn" href="https://www.linkedin.com/in/nurasu/" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn" href="mailto:usarun759@gmail.com">Email</a>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="section-title">Experience</div>
+
+    <div class="job">
+      <div class="job-head">
+        <h3>Fidelity Investments</h3>
+        <span class="date">Jan 2026 – Present</span>
+      </div>
+      <div class="role">Associate Software Engineer (Aug 2026 – Present) · SDE Intern (Jan – Jun 2026)</div>
+      <ul>
+        <li>Built a Microsoft Graph API integration that posts email replies to the matching deal's chat within ~45 seconds, so investment professionals can respond to deals from their phone.</li>
+        <li>Built SonarQube agents that fetch quality metrics and apply fixes. On an existing app they cleared nearly all simple-to-moderate code smells.</li>
+        <li>Built a Datadog agent that traces errors to their root cause using an internal knowledge base.</li>
+      </ul>
+      <div class="tags">
+        <span class="tag">Java</span><span class="tag">Spring Boot</span><span class="tag">Microsoft Graph</span><span class="tag">SonarQube</span><span class="tag">Datadog</span>
+      </div>
+    </div>
+
+    <div class="job">
+      <div class="job-head">
+        <h3>Fidelity Investments</h3>
+        <span class="date">May – Jul 2025</span>
+      </div>
+      <div class="role">Summer Intern</div>
+      <ul>
+        <li>Built a Jenkins + Python CI/CD pipeline for API mocking with WireMock, cutting setup time by 60–75%.</li>
+        <li>Designed a Python EDA framework (PoC) for automated data profiling, cutting exploration time by 75%.</li>
+      </ul>
+      <div class="tags">
+        <span class="tag">Python</span><span class="tag">Jenkins</span><span class="tag">WireMock</span>
+      </div>
+    </div>
+
+    <div class="job">
+      <div class="job-head">
+        <h3>Lysa Solutions</h3>
+        <span class="date">Mar – May 2025</span>
+      </div>
+      <div class="role">AI Intern</div>
+      <ul>
+        <li>Built an agentic RAG system with hybrid retrieval that generates questions aligned to Bloom's Taxonomy.</li>
+        <li>Automated question papers and answer keys as PDFs from HTML templates, cutting manual effort by ~80%.</li>
+      </ul>
+      <div class="tags">
+        <span class="tag">LangChain</span><span class="tag">RAG</span><span class="tag">Python</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="section-title">Projects &amp; Hackathons</div>
+    <div class="grid">
+      <div class="card">
+        <div class="badge">Featured</div>
+        <h3>RetroDoc</h3>
+        <p>A multimodal PDF RAG app. It indexes text, images (CLIP) and OCR text in Chroma, and answers through a vision-language model with page-level citations.</p>
+        <div class="tags"><span class="tag">React</span><span class="tag">FastAPI</span><span class="tag">LangChain</span><span class="tag">Chroma</span><span class="tag">CLIP</span></div>
+        <div class="links"><a href="https://github.com/hydrxd/retrodoc" target="_blank" rel="noopener">GitHub →</a></div>
+      </div>
+      <div class="card">
+        <div class="badge">Project</div>
+        <h3>FinAI</h3>
+        <p>A personal finance assistant. It extracts transactions with Gemini, scores market-news sentiment with BERT, and forecasts stock trends with time-series models.</p>
+        <div class="tags"><span class="tag">FastAPI</span><span class="tag">React</span><span class="tag">Gemini</span><span class="tag">Hugging Face</span></div>
+      </div>
+      <div class="card">
+        <div class="badge">🏆 Winner · HackSphere 2025</div>
+        <h3>Misinformation Detector</h3>
+        <p>A browser extension that flags misinformation in text, images and video using multimodal AI. Built in a 24-hour hackathon.</p>
+        <div class="tags"><span class="tag">Multimodal AI</span><span class="tag">Browser Extension</span></div>
+      </div>
+      <div class="card">
+        <div class="badge">🥈 2nd Place · Ideathon 2025</div>
+        <h3>Brain Tumor Detection + Medical RAG</h3>
+        <p>Brain tumor detection with YOLOv11 (~95% accuracy), paired with a RAG-based medical chatbot.</p>
+        <div class="tags"><span class="tag">YOLOv11</span><span class="tag">LangChain</span><span class="tag">FastAPI</span></div>
+      </div>
+      <div class="card">
+        <div class="badge">🏆 Winner · 2024 &amp; 2025</div>
+        <h3>BreachPoint CTF</h3>
+        <p>Won a multi-stage capture-the-flag competition two years in a row.</p>
+        <div class="tags"><span class="tag">Security</span><span class="tag">CTF</span></div>
+      </div>
+      <div class="card">
+        <div class="badge">Leadership</div>
+        <h3>Technical Team Lead, The Eye</h3>
+        <p>Built the PSG Tech cybersecurity club's website, CTF platform and event portals in Flask. Ran inter-college events and taught CTF workshops.</p>
+        <div class="tags"><span class="tag">Flask</span><span class="tag">Security</span></div>
+        <div class="links"><a href="https://www.cseatheeye.com/" target="_blank" rel="noopener">Website →</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="research">
+    <div class="section-title">Publications</div>
+    <div class="pub">
+      <h3><a href="https://doi.org/10.1109/NMITCON70171.2026.11754365" target="_blank" rel="noopener">FedHyperGNN: Temporal Hypergraph Neural Networks for Privacy-Preserving Federated Recommender Systems</a></h3>
+      <div class="venue">IEEE NMITCON 2026</div>
+    </div>
+    <div class="pub">
+      <h3><a href="https://doi.org/10.1109/ICDSCNC62492.2024.10939481" target="_blank" rel="noopener">Enhancing the Resilience of Privacy-Preserving ML using Adversarial Techniques</a></h3>
+      <div class="venue">IEEE ICDSCNC 2024</div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="section-title">Skills</div>
+    <dl class="skills">
+      <dt>Languages</dt>
+      <dd><div class="tags"><span class="tag">Python</span><span class="tag">Java</span><span class="tag">JavaScript</span><span class="tag">TypeScript</span></div></dd>
+      <dt>Backend</dt>
+      <dd><div class="tags"><span class="tag">FastAPI</span><span class="tag">Flask</span><span class="tag">Spring Boot</span><span class="tag">NestJS</span><span class="tag">Node.js</span><span class="tag">REST APIs</span></div></dd>
+      <dt>Frontend</dt>
+      <dd><div class="tags"><span class="tag">React</span><span class="tag">Angular</span></div></dd>
+      <dt>Data</dt>
+      <dd><div class="tags"><span class="tag">SQL</span><span class="tag">MongoDB</span><span class="tag">Neo4j</span><span class="tag">Chroma</span><span class="tag">Kafka</span></div></dd>
+      <dt>AI / ML</dt>
+      <dd><div class="tags"><span class="tag">LangChain</span><span class="tag">RAG</span><span class="tag">Hugging Face</span><span class="tag">TensorFlow</span></div></dd>
+      <dt>Tools</dt>
+      <dd><div class="tags"><span class="tag">Git</span><span class="tag">Jenkins</span><span class="tag">SonarQube</span><span class="tag">Datadog</span></div></dd>
+    </dl>
+  </section>
+
+  <section id="contact" class="contact">
+    <div class="section-title">Contact</div>
+    <p>I'm open to backend and AI engineering roles. The best way to reach me is email.</p>
+    <div class="cta">
+      <a class="btn primary" href="mailto:usarun759@gmail.com">usarun759@gmail.com</a>
+      <a class="btn" href="https://www.linkedin.com/in/nurasu/" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+  </section>
+
+</main>
+
+<footer>B.E. CSE (AI &amp; ML), PSG College of Technology · Chennai, India</footer>
+
 </body>
 </html>
