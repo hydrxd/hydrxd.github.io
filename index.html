@@ -61,6 +61,7 @@
   .hero h2 { font-size: clamp(1.2rem, 3vw, 1.6rem); color: var(--muted); font-weight: 500; margin-top: 10px; }
   .hero p { max-width: 620px; margin-top: 24px; color: var(--muted); }
   .hero p strong { color: var(--text); font-weight: 500; }
+  .hero p em { color: var(--accent); font-style: normal; }
   .cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
   .btn {
     display: inline-block; padding: 10px 18px; border-radius: 8px;
@@ -119,6 +120,60 @@
     font-size: 13px; font-family: var(--mono); border-top: 1px solid var(--border);
   }
 
+
+  .section-lede { color: var(--muted); margin: -16px 0 36px; max-width: 560px; }
+  .featured { display: flex; flex-direction: column; gap: 56px; margin-bottom: 72px; }
+  .feature { display: grid; grid-template-columns: 1.05fr 1fr; gap: 36px; align-items: center; }
+  .feature.reverse .feature-visual { order: 2; }
+  .feature-visual { border-radius: 16px; padding: 28px; border: 1px solid var(--border); position: relative; overflow: hidden; }
+  .v-retro { background: radial-gradient(circle at 20% 10%, rgba(94,234,212,.25), transparent 55%), linear-gradient(135deg,#0f2a2a,#111827); }
+  .v-fin { background: radial-gradient(circle at 80% 20%, rgba(250,204,21,.22), transparent 55%), linear-gradient(135deg,#2a230f,#111827); }
+  .v-scan { background: radial-gradient(circle at 30% 80%, rgba(167,139,250,.28), transparent 55%), linear-gradient(135deg,#1e1533,#111827); }
+  .mock { background: rgba(13,17,23,.92); border: 1px solid var(--border); border-radius: 10px; font-family: var(--mono); font-size: 12.5px; box-shadow: 0 20px 40px rgba(0,0,0,.35); }
+  .mock-bar { display: flex; align-items: center; gap: 6px; padding: 9px 12px; border-bottom: 1px solid var(--border); }
+  .mock-bar i { width: 9px; height: 9px; border-radius: 50%; background: #3a414c; display: inline-block; }
+  .mock-bar i:first-child { background: #ff5f57; } .mock-bar i:nth-child(2) { background: #febc2e; } .mock-bar i:nth-child(3) { background: #28c840; }
+  .mock-bar span { margin-left: 8px; color: var(--muted); font-size: 11.5px; }
+  .mock-body { padding: 16px; display: flex; flex-direction: column; gap: 10px; min-height: 150px; }
+  .mock .q { color: var(--accent); }
+  .mock .a { color: #c9d1d9; line-height: 1.5; }
+  .mock .cite { color: var(--muted); font-size: 11.5px; border-top: 1px dashed var(--border); padding-top: 8px; }
+  .spark { display: flex; align-items: flex-end; gap: 6px; height: 64px; margin-top: 4px; }
+  .spark span { flex: 1; background: #3b4452; border-radius: 3px 3px 0 0; }
+  .spark span.fc { background: repeating-linear-gradient(45deg,#facc15,#facc15 3px,#a58714 3px,#a58714 6px); }
+  .scanbox { height: 92px; border-radius: 8px; background: radial-gradient(ellipse at 50% 50%, #4b5563 0 28%, #1f2937 29% 60%, #0b0f14 61%); position: relative; }
+  .bbox { position: absolute; left: 54%; top: 26%; width: 22%; height: 40%; border: 2px solid #a78bfa; border-radius: 3px; }
+  .bbox b { position: absolute; top: -18px; left: -2px; background: #a78bfa; color: #0d1117; font-size: 10px; padding: 1px 5px; border-radius: 3px; white-space: nowrap; font-weight: 500; }
+  .eyebrow { font-family: var(--mono); font-size: 12.5px; color: var(--accent); margin-bottom: 6px; }
+  .feature-body h3 { font-size: 1.6rem; font-weight: 700; letter-spacing: -0.01em; }
+  .feature-body > p { color: var(--muted); margin-top: 10px; }
+  .highlights { margin: 14px 0 0; padding-left: 18px; color: #c9d1d9; font-size: 15px; }
+  .highlights li { margin-bottom: 5px; }
+  .highlights li::marker { color: var(--accent); }
+  .feature-body .links { margin-top: 16px; font-weight: 500; }
+  .more-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 20px; }
+  .more-head h3 { font-size: 1.2rem; font-weight: 600; }
+  .filters { display: flex; gap: 6px; flex-wrap: wrap; }
+  .filter { font-family: var(--mono); font-size: 12.5px; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--border); background: transparent; color: var(--muted); cursor: pointer; }
+  .filter:hover { color: var(--text); }
+  .filter.active { background: var(--accent); border-color: var(--accent); color: #0d1117; }
+  a.card { color: inherit; text-decoration: none; }
+  .card.hide { display: none; }
+  .card-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+  .card-top .icon { font-size: 22px; }
+  .card-top .gh { color: var(--muted); font-size: 16px; transition: color .15s, transform .15s; }
+  .card:hover .gh { color: var(--accent); transform: translate(2px,-2px); }
+  .awards { display: grid; grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); gap: 12px; margin-top: 56px; }
+  .award { display: flex; gap: 14px; align-items: flex-start; padding: 16px 18px; border-radius: 12px; background: linear-gradient(135deg, var(--accent-dim), transparent 70%); border: 1px solid var(--border); }
+  .award .medal { font-size: 22px; line-height: 1.2; }
+  .award b { display: block; font-weight: 600; font-size: 15px; }
+  .award span { color: var(--muted); font-size: 14px; }
+  @media (max-width: 760px) {
+    .feature { grid-template-columns: 1fr; gap: 20px; }
+    .feature.reverse .feature-visual { order: 0; }
+    .awards { grid-template-columns: 1fr; }
+  }
+
   @media (max-width: 600px) {
     .nav-links { gap: 14px; }
     .nav-links a:nth-child(n+4) { display: none; }
@@ -135,7 +190,7 @@
     <a href="#" class="logo">arun<span>.</span>us</a>
     <div class="nav-links">
       <a href="#experience">Experience</a>
-      <a href="#projects">Projects</a>
+      <a href="#projects">Work</a>
       <a href="#research">Research</a>
       <a href="#skills">Skills</a>
       <a href="#contact">Contact</a>
@@ -150,9 +205,10 @@
     <h1>Arun U S</h1>
     <h2>Software Engineer · Backend &amp; AI Systems</h2>
     <p>
-      I'm an <strong>Associate Software Engineer at Fidelity Investments</strong>, building integrations,
-      developer tooling and AI agents. I like backend systems, retrieval-augmented AI, and
-      privacy-preserving ML. I've published two IEEE papers and won a few hackathons and CTFs along the way.
+      I build software that thinks <em>with</em> people, not for them. I'm an
+      <strong>Associate Software Engineer at Fidelity Investments</strong>, working on integrations,
+      developer tooling and AI agents. Outside work, I build full-stack AI apps and backend systems,
+      and I've published two IEEE papers on privacy-preserving ML.
     </p>
     <div class="cta">
       <a class="btn primary" href="https://drive.google.com/file/d/1GlYIek7efaGTE3cgIdvGeQhGn_6gPdvO/view?usp=sharing" target="_blank" rel="noopener">Resume</a>
@@ -213,48 +269,168 @@
   </section>
 
   <section id="projects">
-    <div class="section-title">Projects &amp; Hackathons</div>
-    <div class="grid">
-      <div class="card">
-        <div class="badge">Featured</div>
-        <h3>RetroDoc</h3>
-        <p>A multimodal PDF RAG app. It indexes text, images (CLIP) and OCR text in Chroma, and answers through a vision-language model with page-level citations.</p>
-        <div class="tags"><span class="tag">React</span><span class="tag">FastAPI</span><span class="tag">LangChain</span><span class="tag">Chroma</span><span class="tag">CLIP</span></div>
-        <div class="links"><a href="https://github.com/hydrxd/retrodoc" target="_blank" rel="noopener">GitHub →</a></div>
-      </div>
-      <div class="card">
-        <div class="badge">Project</div>
-        <h3>FinAI</h3>
-        <p>A personal finance assistant. It extracts transactions with Gemini, scores market-news sentiment with BERT, and forecasts stock trends with time-series models.</p>
-        <div class="tags"><span class="tag">FastAPI</span><span class="tag">React</span><span class="tag">Gemini</span><span class="tag">Hugging Face</span></div>
-      </div>
-      <div class="card">
-        <div class="badge">🏆 Winner · HackSphere 2025</div>
-        <h3>Misinformation Detector</h3>
-        <p>A browser extension that flags misinformation in text, images and video using multimodal AI. Built in a 24-hour hackathon.</p>
-        <div class="tags"><span class="tag">Multimodal AI</span><span class="tag">Browser Extension</span></div>
-      </div>
-      <div class="card">
-        <div class="badge">🥈 2nd Place · Ideathon 2025</div>
-        <h3>Brain Tumor Detection + Medical RAG</h3>
-        <p>Brain tumor detection with YOLOv11 (~95% accuracy), paired with a RAG-based medical chatbot.</p>
-        <div class="tags"><span class="tag">YOLOv11</span><span class="tag">LangChain</span><span class="tag">FastAPI</span></div>
-      </div>
-      <div class="card">
-        <div class="badge">🏆 Winner · 2024 &amp; 2025</div>
-        <h3>BreachPoint CTF</h3>
-        <p>Won a multi-stage capture-the-flag competition two years in a row.</p>
-        <div class="tags"><span class="tag">Security</span><span class="tag">CTF</span></div>
-      </div>
-      <div class="card">
-        <div class="badge">Leadership</div>
-        <h3>Technical Team Lead, The Eye</h3>
-        <p>Built the PSG Tech cybersecurity club's website, CTF platform and event portals in Flask. Ran inter-college events and taught CTF workshops.</p>
-        <div class="tags"><span class="tag">Flask</span><span class="tag">Security</span></div>
-        <div class="links"><a href="https://www.cseatheeye.com/" target="_blank" rel="noopener">Website →</a></div>
+    <div class="section-title">Selected Work</div>
+    <p class="section-lede">Things I've built: full-stack AI apps, backend services, and a few side quests into blockchain.</p>
+
+    <div class="featured">
+      <article class="feature">
+        <div class="feature-visual v-retro">
+          <div class="mock">
+            <div class="mock-bar"><i></i><i></i><i></i><span>retrodoc — ask your PDFs</span></div>
+            <div class="mock-body">
+              <div class="q">&gt; how does multi-head attention work?</div>
+              <div class="a">Multi-head attention runs several attention ops in parallel, each learning different relationships…</div>
+              <div class="cite">📄 attention.pdf · p.4 &nbsp; 🖼 fig 2 · relevant</div>
+            </div>
+          </div>
+        </div>
+        <div class="feature-body">
+          <div class="eyebrow">Multimodal RAG · Full-stack</div>
+          <h3>RetroDoc</h3>
+          <p>Ask questions about your PDFs in plain English. RetroDoc reads both the text and the pictures (diagrams, charts, scanned pages) and answers only from your documents, citing the file and page for every source.</p>
+          <ul class="highlights">
+            <li>Indexes text, images (CLIP) and OCR text into Chroma</li>
+            <li>Answers with a vision-language model and filters out irrelevant images</li>
+            <li>React 19 frontend with a retro UI, plus per-document search toggles</li>
+          </ul>
+          <div class="tags"><span class="tag">React</span><span class="tag">FastAPI</span><span class="tag">Chroma</span><span class="tag">CLIP</span><span class="tag">Tesseract</span></div>
+          <div class="links"><a href="https://github.com/hydrxd/RetroDoc" target="_blank" rel="noopener">View code →</a></div>
+        </div>
+      </article>
+
+      <article class="feature reverse">
+        <div class="feature-visual v-fin">
+          <div class="mock">
+            <div class="mock-bar"><i></i><i></i><i></i><span>finai — chat</span></div>
+            <div class="mock-body">
+              <div class="q">&gt; spent 450 on groceries yesterday</div>
+              <div class="a">Logged ₹450 · Groceries · 27 Nov ✓</div>
+              <div class="spark"><span style="height:30%"></span><span style="height:45%"></span><span style="height:38%"></span><span style="height:60%"></span><span style="height:52%"></span><span style="height:74%"></span><span style="height:68%" class="fc"></span><span style="height:82%" class="fc"></span></div>
+            </div>
+          </div>
+        </div>
+        <div class="feature-body">
+          <div class="eyebrow">AI · Fintech · Full-stack</div>
+          <h3>FinAI</h3>
+          <p>A personal finance tracker you talk to. Log expenses in a chat, then switch to stock analysis with news sentiment and a price forecast.</p>
+          <ul class="highlights">
+            <li>Gemini turns chat messages into structured transactions</li>
+            <li>FinBERT scores news sentiment, and an LSTM forecasts prices</li>
+            <li>Firebase Auth and Firestore, with a React, Vite and Tailwind client</li>
+          </ul>
+          <div class="tags"><span class="tag">FastAPI</span><span class="tag">React</span><span class="tag">Firebase</span><span class="tag">Gemini</span><span class="tag">FinBERT</span></div>
+          <div class="links"><a href="https://github.com/hydrxd/FinAI" target="_blank" rel="noopener">View code →</a></div>
+        </div>
+      </article>
+
+      <article class="feature">
+        <div class="feature-visual v-scan">
+          <div class="mock">
+            <div class="mock-bar"><i></i><i></i><i></i><span>surescan — diagnosis</span></div>
+            <div class="mock-body scan">
+              <div class="scanbox"><div class="bbox"><b>tumor · 0.95</b></div></div>
+              <div class="a">Detection complete. Ask the assistant about this result →</div>
+            </div>
+          </div>
+        </div>
+        <div class="feature-body">
+          <div class="eyebrow">Computer Vision · RAG · 🥈 Ideathon 2025</div>
+          <h3>SureScan</h3>
+          <p>Clinical decision support for brain tumor cases, built as a team over a three-month ideathon. The goal was to help clinicians interpret the evidence, not to replace their judgment. It won 2nd place at Ideathon 2025.</p>
+          <ul class="highlights">
+            <li>YOLOv11 detection at ~95% accuracy, with visual confirmation of each detection</li>
+            <li>A survival-prediction model for prognosis</li>
+            <li>A LangChain RAG chatbot over medical PDFs, using Gemini and Chroma</li>
+            
+          </ul>
+          <div class="tags"><span class="tag">YOLOv11</span><span class="tag">PyTorch</span><span class="tag">LangChain</span><span class="tag">FastAPI</span><span class="tag">React</span></div>
+          <div class="links"><a href="https://github.com/hydrxd/SureScan" target="_blank" rel="noopener">View code →</a></div>
+        </div>
+      </article>
+    </div>
+
+    <div class="more-head">
+      <h3>More projects</h3>
+      <div class="filters" role="tablist">
+        <button class="filter active" data-f="all">All</button>
+        <button class="filter" data-f="ai">AI / ML</button>
+        <button class="filter" data-f="backend">Backend</button>
+        <button class="filter" data-f="web3">Blockchain</button>
       </div>
     </div>
+
+    <div class="grid" id="project-grid">
+      <a class="card" data-cat="ai backend" href="https://github.com/hydrxd/PixelPerfect" target="_blank" rel="noopener">
+        <div class="card-top"><span class="icon">📸</span><span class="gh">↗</span></div>
+        <h3>PixelPerfect</h3>
+        <p>An AI image library: ESRGAN upscaling, ViT-GPT2 captions, plain-English search over your images, Stable Diffusion generation and duplicate detection. Built for Ideathon 2024.</p>
+        <div class="tags"><span class="tag">PyTorch</span><span class="tag">FastAPI</span><span class="tag">React</span></div>
+      </a>
+      <a class="card" data-cat="ai backend" href="https://github.com/hydrxd/Groptimizer" target="_blank" rel="noopener">
+        <div class="card-top"><span class="icon">🛒</span><span class="gh">↗</span></div>
+        <h3>Groptimizer</h3>
+        <p>Cuts food waste by connecting grocery stores, food banks and consumers. Near-expiry stock is sold at a discount or donated, and Neo4j plus Gemini recommend where each donation should go. Separate roles for stores, food banks, consumers and admins.</p>
+        <div class="tags"><span class="tag">FastAPI</span><span class="tag">MongoDB</span><span class="tag">Neo4j</span><span class="tag">React</span></div>
+      </a>
+      <a class="card" data-cat="ai backend" href="https://github.com/hydrxd/RetailCast" target="_blank" rel="noopener">
+        <div class="card-top"><span class="icon">📈</span><span class="gh">↗</span></div>
+        <h3>RetailCast</h3>
+        <p>Forecasts demand per store with Prophet, allocates inventory with linear programming (PuLP), and shows both on a React dashboard. Cut stock imbalance by 15–25%.</p>
+        <div class="tags"><span class="tag">FastAPI</span><span class="tag">Prophet</span><span class="tag">PuLP</span></div>
+      </a>
+      <a class="card" data-cat="web3 backend" href="https://github.com/hydrxd/P2P-Blockchain" target="_blank" rel="noopener">
+        <div class="card-top"><span class="icon">⛓️</span><span class="gh">↗</span></div>
+        <h3>P2P Blockchain Network</h3>
+        <p>A multi-node blockchain with proof-of-work mining, peer discovery and consensus, plus a live WebSocket dashboard.</p>
+        <div class="tags"><span class="tag">FastAPI</span><span class="tag">WebSockets</span><span class="tag">asyncio</span></div>
+      </a>
+      <a class="card" data-cat="web3" href="https://github.com/hydrxd/mortgage-blockchain-dapp" target="_blank" rel="noopener">
+        <div class="card-top"><span class="icon">🏠</span><span class="gh">↗</span></div>
+        <h3>Mortgage DApp</h3>
+        <p>Create, approve and pay mortgages through MetaMask on a Solidity smart contract, with no backend server.</p>
+        <div class="tags"><span class="tag">Solidity</span><span class="tag">Truffle</span><span class="tag">React</span></div>
+      </a>
+      <a class="card" data-cat="ai" href="https://github.com/hydrxd/OCRFlow" target="_blank" rel="noopener">
+        <div class="card-top"><span class="icon">🔎</span><span class="gh">↗</span></div>
+        <h3>OCRFlow</h3>
+        <p>Extracts text from PDFs by running each page through Microsoft's Florence-2 vision-language model. Uses the GPU with fp16 when available.</p>
+        <div class="tags"><span class="tag">Transformers</span><span class="tag">PyMuPDF</span></div>
+      </a>
+      <a class="card" data-cat="ai" href="https://github.com/hydrxd/multillm" target="_blank" rel="noopener">
+        <div class="card-top"><span class="icon">💬</span><span class="gh">↗</span></div>
+        <h3>AnyLLM</h3>
+        <p>A Streamlit chat app that switches between models through OpenRouter, with a page for asking questions about files.</p>
+        <div class="tags"><span class="tag">Streamlit</span><span class="tag">OpenRouter</span></div>
+      </a>
+      <a class="card" data-cat="ai" href="https://github.com/hydrxd/intelligent-component-failure-forecasting" target="_blank" rel="noopener">
+        <div class="card-top"><span class="icon">🚜</span><span class="gh">↗</span></div>
+        <h3>Component Failure Forecasting</h3>
+        <p>Team project. An LSTM predicts component failures from heavy-machinery sensor data, checked against per-part thresholds.</p>
+        <div class="tags"><span class="tag">LSTM</span><span class="tag">Flask</span></div>
+      </a>
+      <a class="card" data-cat="ai" href="https://github.com/hydrxd/hexdoc-wellbeing-chatbot" target="_blank" rel="noopener">
+        <div class="card-top"><span class="icon">🩺</span><span class="gh">↗</span></div>
+        <h3>HexDoc</h3>
+        <p>Team project. A well-being chatbot with a TensorFlow intent classifier, self-assessment flows and personalized stress-relief suggestions.</p>
+        <div class="tags"><span class="tag">TensorFlow</span><span class="tag">NLP</span><span class="tag">Flask</span></div>
+      </a>
+      <a class="card" data-cat="backend" href="https://github.com/hydrxd/QR-CertiGen" target="_blank" rel="noopener">
+        <div class="card-top"><span class="icon">🎓</span><span class="gh">↗</span></div>
+        <h3>QR-CertiGen</h3>
+        <p>Generated 1,000+ event certificates in an hour instead of a week. Each has a unique QR code that links to a verification page, which gets 100+ visits a month.</p>
+        <div class="tags"><span class="tag">Python</span><span class="tag">Pillow</span></div>
+      </a>
+    </div>
+
+    <div class="awards">
+      <div class="award"><span class="medal">🏆</span><div><b>HackSphere 2025 · Winner</b><span>24-hour hackathon. Flags misinformation in text, images and video in real time and checks it against fact-checking sources.</span></div></div>
+      <div class="award"><span class="medal">🥈</span><div><b>Ideathon 2025 · 2nd Place</b><span>Three-month innovation program. SureScan, for clinical decision support.</span></div></div>
+      <div class="award"><span class="medal">🚩</span><div><b>BreachPoint CTF · Winner 2024 &amp; 2025</b><span>Multi-stage capture-the-flag competition.</span></div></div>
+      <div class="award"><span class="medal">🥉</span><div><b>Codeathon 2024 · 3rd Place</b><span>Four-week hackathon.</span></div></div>
+      <div class="award"><span class="medal">🛡️</span><div><b>Tech Lead, <a href="https://www.cseatheeye.com/" target="_blank" rel="noopener">The Eye</a></b><span>Built the PSG Tech security club's CTF platform and event portals. Ran CTF workshops.</span></div></div>
+    </div>
   </section>
+
 
   <section id="research">
     <div class="section-title">Publications</div>
@@ -299,5 +475,14 @@
 
 <footer>B.E. CSE (AI &amp; ML), PSG College of Technology · Coimbatore, India</footer>
 
+<script>
+  document.querySelectorAll('.filter').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('.filter').forEach(x => x.classList.toggle('active', x === b));
+    const f = b.dataset.f;
+    document.querySelectorAll('#project-grid .card').forEach(c => {
+      c.classList.toggle('hide', f !== 'all' && !c.dataset.cat.split(' ').includes(f));
+    });
+  }));
+</script>
 </body>
 </html>
